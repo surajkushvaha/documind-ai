@@ -1,0 +1,46 @@
+DocuMind AI: Comprehensive Project Implementation & Concept Mastery Checklist
+
+Project Implementation Overview Core Technical Stack: Next.js (App Router), Vercel AI SDK, Qdrant/Pinecone, Redis (Upstash), BullMQ, and TypeScript. Primary Objective: Transition a frontend developer into AI Engineering through the full-stack implementation of "DocuMind AI." This curriculum bridges the gap between building high-performance features and mastering the theoretical foundations required for production-grade AI systems.
+
+1. Master Project Phase Table
+
+Status	Phase & Task ID	Implementation Objective (Build)	Verification Questions (Theory)
+[ ]	Phase 1: Task 1.1	Streaming Chat Engine: Initialize a Next.js App Router project. Implement an API route using Vercel AI SDK (streamText) to facilitate token-by-token streaming from Ollama or OpenAI. Connect the frontend using the useChat hook to handle real-time UI updates.	<ul><li>Backend Q2: Difference between synchronous and asynchronous APIs?</li><li>Backend Q8: How would you stream LLM responses token by token?</li><li>LLM Systems Q2: How would you reduce latency in an LLM application (e.g., TTFT)?</li></ul>
+[ ]	Phase 1: Task 1.2	Context Memory Manager: Develop a server-side message history pruner. Implement a sliding context window that preserves the system prompt while discarding or summarizing older messages to maintain token budget constraints.	<ul><li>LLM Systems Q5: How would you manage conversation memory in chatbots?</li></ul>
+[ ]	Phase 1: Task 1.3	Security Guardrails: Build a middleware sanitizer to detect and block prompt injections or system prompt leaks. Utilize XML block tagging (<user_input>) to encapsulate and isolate user-provided data.	<ul><li>LLM Systems Q9: How would you handle prompt injection attacks?</li><li>Backend Q10: How would you secure an AI API in production?</li></ul>
+[ ]	Phase 2: Task 2.1	Scale & Traffic Management: Integrate Redis and implement @upstash/ratelimit (Token Bucket algorithm) on API routes. Configure BullMQ to manage heavy, non-blocking background tasks like document parsing or auto-evaluation.	<ul><li>LLM Systems Q1: How would you design a scalable AI chatbot architecture?</li><li>LLM Systems Q3: How would you handle rate limits for millions of users?</li><li>Backend Q3: How would you handle concurrent inference requests?</li><li>Backend Q6/Q7: What are worker processes/thread pools, and AsyncIO vs. Multiprocessing?</li></ul>
+[ ]	Phase 2: Task 2.2	Semantic Caching Layer: Implement a pre-inference layer that generates embeddings for user queries and checks Redis for semantically similar previous queries. Return cached responses if Cosine Similarity exceeds 0.95.	<ul><li>LLM Systems Q4: How would you cache LLM responses efficiently?</li><li>MLOps Q10: How would you optimize inference costs?</li></ul>
+[ ]	Phase 3: Task 3.1	Document Ingestion Pipeline: Implement a Next.js Server Action to handle multi-part form data for PDF/Markdown ingestion. Use @langchain/textsplitters to split text into fixed segments (e.g., 500 tokens) with appropriate overlap.	<ul><li>RAG Q1: Why is chunking important in RAG systems?</li><li>RAG Q2: How do you choose chunk size for documents?</li></ul>
+[ ]	Phase 3: Task 3.2	Vector Storage & Logic: Store embeddings in Qdrant or Pinecone. Develop a standalone TypeScript function to manually calculate the dot product and magnitude for Cosine Similarity to verify retrieval math.	<ul><li>RAG Q3: Difference between sparse and dense retrieval?</li><li>RAG Q5: How do embeddings work internally?</li><li>RAG Q7: Why do vector databases use similarity search (e.g., HNSW)?</li><li>RAG Q8: Difference between Cosine Similarity and Euclidean Distance?</li></ul>
+[ ]	Phase 3: Task 3.3	Hybrid Search & Reranking: Execute a dual search (Keyword BM25 + Vector) combined via Reciprocal Rank Fusion. Integrate a Cross-Encoder Reranker stage to refine the top results before passing them to the LLM.	<ul><li>RAG Q4: What causes poor retrieval quality in RAG?</li><li>RAG Q6: How would you improve semantic search accuracy?</li><li>RAG Q9: How would you evaluate retrieval performance (e.g., Hit Rate, MRR)?</li><li>RAG Q10: What are rerankers and why are they used?</li></ul>
+[ ]	Phase 4: Task 4.1	LLM-as-a-Judge: Build a background service using generateObject and Zod to evaluate generated answers against the retrieved context for "Faithfulness" and hallucination detection.	<ul><li>LLM Systems Q6: How would you monitor hallucinations in production?</li><li>LLM Systems Q7: How would you evaluate LLM output quality automatically?</li><li>RAG Q9: Evaluative metrics for retrieval (Hit Rate, MRR, NDCG).</li></ul>
+[ ]	Phase 4: Task 4.2	Telemetry & Operations: Create an admin dashboard to visualize TTFT, token consumption costs, and latency percentiles (p50/p99). Implement structured logging using pino.	<ul><li>Backend Q4: What causes memory bottlenecks in AI systems?</li><li>Backend Q5: How would you optimize API throughput?</li><li>Backend Q9: How would you design logging for AI systems?</li><li>MLOps Q2: What is model drift and how do you detect it?</li><li>MLOps Q5: What metrics would you monitor in production?</li><li>MLOps Q9: What causes training-serving skew?</li></ul>
+[ ]	Phase 5: Task 5.1	Mathematical Visualizers: Build an interactive reference page charting Transformer self-attention complexity (O(n^2)) and an interactive comparison table for Fine-Tuning vs. Transfer Learning.	<ul><li>Deep Learning Q1: Why Transformers scale better than RNNs.</li><li>Deep Learning Q2: Attention complexity O(n^2) explained.</li><li>Deep Learning Q3: Batch size and generalization tradeoffs.</li><li>Deep Learning Q4: Residual connections and gradient flow.</li><li>Deep Learning Q5: Gradient accumulation mechanics.</li><li>Deep Learning Q6: Mixed precision training benefits.</li><li>Deep Learning Q7: Catastrophic forgetting in models.</li><li>Deep Learning Q8: Fine-tuning vs. Transfer Learning.</li><li>Deep Learning Q9: Emergent abilities in large models.</li><li>Deep Learning Q10: Debugging unstable training loss.</li></ul>
+[ ]	Phase 5: Task 5.2	Infrastructure & Deployment: Design a conceptual architecture for containerized deployment of open-source models (vLLM, Ollama) using Docker, focusing on GPU scaling and secure VPC networking.	<ul><li>LLM Systems Q8: Designing multi-agent AI systems.</li><li>LLM Systems Q10: Secure deployment of open-source LLMs.</li><li>Backend Q1: Scalable FastAPI backends for AI inference.</li><li>MLOps Q1: Model deployment strategies (Docker/K8s).</li><li>MLOps Q3: CI/CD vs. CT (Continuous Training).</li><li>MLOps Q4: Versioning datasets and models (DVC/MLflow).</li><li>MLOps Q6: Rollback strategies for bad deployments.</li><li>MLOps Q7: Online vs. Batch inference.</li><li>MLOps Q8: Scaling GPU inference servers (vLLM).</li></ul>
+
+2. Implementation Roadmap & Logic Flow
+
+The document ingestion and retrieval pipeline follows a strict linear sequence to prepare company data for the assistant:
+
+1. Parsing: Extract raw text from uploaded PDF or Markdown files using Next.js Server Actions.
+2. Chunking: Utilize @langchain/textsplitters to break text into manageable, overlapping segments to preserve semantic context across boundaries.
+3. Embedding: Convert text chunks into high-dimensional vectors using an embedding model (e.g., nomic-embed-text via Ollama).
+4. Storage: Persist vectors along with associated document metadata and payloads into a vector store like Qdrant or Pinecone to enable filtered retrieval.
+
+3. Core Mathematical Reference
+
+Cosine Similarity Formula
+
+In RAG systems, determining the relevance of a document to a query requires calculating the angular distance between their representative vectors:
+
+\cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|}
+
+Theoretical Significance: The dot product (\mathbf{A} \cdot \mathbf{B}) measures the alignment of two vectors, while the magnitudes (\|\mathbf{A}\| and \|\mathbf{B}\|) normalize the result. This ensures the similarity score (ranging from -1 to 1) is derived solely from the orientation of the vectors rather than their absolute length. This makes Cosine Similarity robust to variations in document length and vector magnitude—a critical advantage over Euclidean Distance in semantic search where context sizes often vary significantly.
+
+4. Verification Guidelines for the User
+
+Upon completing an implementation task, follow this 3-step protocol to verify your technical and theoretical mastery:
+
+1. Build the Feature: Finalize the "Implementation Objective" in your Next.js codebase. Ensure you can demonstrate the feature (e.g., streaming a chat response or retrieving a document chunk).
+2. Explain the "Why": Review the "Verification Questions" for that task. Prepare an explanation that links your code choices to the theory. For example: "I used streamText and the useChat hook to satisfy the TTFT (Time To First Token) requirement, effectively reducing perceived latency."
+3. Submit for Audit: Present your code summary and theoretical answers to the lead architect for review. You must receive a "Pass" on the theoretical questions before checking off the task and moving to the next Task ID.
