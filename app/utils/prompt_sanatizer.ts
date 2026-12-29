@@ -24,7 +24,7 @@ export function sanitize(input:string) {
         throw new TypeError('Input must be a string.');
     }
 
-    const flags = [];
+    const flags: string[] = [];
 
     let cleanInput = input.replace(rules.invisibleChars, '');
 

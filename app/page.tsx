@@ -3,9 +3,22 @@
 import { useChat } from "@ai-sdk/react";
 import { useState } from "react";
 
+// The API answers errors with a JSON body, which useChat puts in error.message.
+function errorText(error: Error): string {
+  try {
+    return JSON.parse(error.message).error;
+  } catch {
+    return 'Something went wrong. Please try again.';
+  }
+}
+
 export default function Home() {
   const [input, setInput] = useState('');
-  const { messages, status, sendMessage } = useChat();
+  const { messages, status, error, sendMessage, setMessages } = useChat({
+    // Drop the message that failed; otherwise it is resent, and blocked again,
+    // with every later message.
+    onError: () => setMessages((all) => all.slice(0, all.findLastIndex((m) => m.role === 'user'))),
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,6 +43,7 @@ export default function Home() {
         {(status === 'streaming' || status === 'submitted') && (
           <p>Assistant is typing...</p>
         )}
+        {error && <p role="alert">{errorText(error)}</p>}
       </div>
 
       <form onSubmit={handleSubmit}>

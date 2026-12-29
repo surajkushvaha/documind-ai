@@ -1,4 +1,4 @@
-import { convertToModelMessages, generateText, jsonSchema, Output, UIMessage } from "ai";
+import { generateText, jsonSchema, Output } from "ai";
 import { ollamaCloud } from "./ollama";
 
 export type SecurityEvaluation = {
